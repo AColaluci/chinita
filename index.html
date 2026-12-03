@@ -20,6 +20,8 @@
     --celeste: #6cb4ee;
     --celeste-soft: rgba(108, 180, 238, .14);
     --granate: #8a1e2e;
+    --manzana: #9bd65a;
+    --mandarina: #ff9a3c;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -124,6 +126,73 @@
   .ticket dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: .9rem; }
   .ticket dt { color: #555; }
   .ticket dd { font-weight: 600; }
+  .ticket .stub.alt-a { background: var(--manzana); }
+  .ticket .stub.alt-b { background: var(--mandarina); }
+
+  /* Carrusel de salidas */
+  .carousel {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 4px 16px;
+    scroll-padding: 0 16px;
+  }
+  .carousel::-webkit-scrollbar { display: none; }
+  .carousel .ticket { flex: 0 0 88%; scroll-snap-align: start; min-height: 168px; }
+  .slider { position: relative; }
+  .arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+    width: 38px; height: 38px; border-radius: 99px;
+    border: 1px solid var(--line); background: rgba(13, 15, 18, .9); color: var(--text);
+    font-size: 1.5rem; line-height: 1; cursor: pointer;
+    transition: opacity .2s ease;
+  }
+  .arrow.prev { left: -6px; }
+  .arrow.next { right: -6px; }
+  .arrow:disabled { opacity: 0; pointer-events: none; }
+  @media (hover: none) { .arrow { display: none; } }
+  .dots { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
+  .dots i { cursor: pointer;
+    width: 7px; height: 7px; border-radius: 99px;
+    background: var(--line);
+    transition: width .25s ease, background .25s ease;
+  }
+  .dots i.on { width: 20px; background: var(--celeste); }
+
+  /* Salidas fuera del cine */
+  .outings { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .outing { text-align: center; padding: 20px 12px; }
+  .outing .emoji { font-size: 2rem; }
+  .outing h3 { font-family: Fraunces, Georgia, serif; font-size: 1.25rem; margin-top: 4px; }
+  .outing .when { color: var(--muted); font-size: .85rem; }
+  .outing .win { color: var(--mandarina); font-weight: 600; font-size: .9rem; margin-top: 8px; }
+  .outing .win.chinita { color: var(--manzana); }
+  .outing:first-child { border-color: rgba(255, 154, 60, .45); }
+  .outing:last-child { border-color: rgba(155, 214, 90, .45); }
+
+  /* Ranking */
+  .ranking { padding: 18px 16px 8px; }
+  .legend { display: flex; justify-content: center; gap: 18px; font-size: .85rem; color: var(--muted); margin-bottom: 6px; }
+  .ranking ol { list-style: none; }
+  .ranking li {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 4px 10px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  .ranking li:first-child { border-top: 0; }
+  .ranking .pos { font-family: Fraunces, Georgia, serif; font-size: 1.4rem; font-weight: 700; color: var(--muted); line-height: 1.1; }
+  .ranking li:first-child .pos { color: var(--mandarina); }
+  .ranking .title { font-weight: 600; margin-bottom: 4px; }
+  .ranking .row { display: flex; align-items: center; gap: 8px; font-size: .95rem; letter-spacing: 1px; }
+  .ranking .off { opacity: .15; filter: grayscale(1); }
+  .ranking .n { font-size: .8rem; color: var(--muted); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+  .ranking .bad { color: #ff6b6b; font-weight: 600; }
+
   .scare {
     margin-top: 14px;
     text-align: center;
@@ -229,6 +298,7 @@
   }
   .game.won .arena, .game.won .taunt { display: none; }
   .game.won .answer { display: block; }
+  .game.next { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 24px; animation: pop .5s ease; }
   @keyframes pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
 
   footer {
@@ -261,8 +331,8 @@
   <header class="hero">
     <p class="eyebrow">Para mi</p>
     <h1><em>Chinita</em> 🖤</h1>
-    <p class="full">Florencia</p>
-    <p class="from">de parte de tu panda 🐼</p>
+    <p class="full">Florencia 🍏</p>
+    <p class="from">de parte de tu panda 🐼🍊</p>
 
     <div class="clock" aria-live="off">
       <div><b id="c-d">0</b><span>días</span></div>
@@ -281,41 +351,90 @@
         <p class="label">Entrada · Sala de cine</p>
         <h3>La madre siniestra</h3>
         <dl>
-          <dt>Dónde</dt><dd>Cine de Temperley</dd>
+          <dt>Dónde</dt><dd>Coto Temperley</dd>
           <dt>Cuándo</dt><dd>Sáb 10/10/2026</dd>
           <dt>Nos vimos</dt><dd>19:20 aprox.</dd>
           <dt>Función</dt><dd>19:45</dd>
-          <dt>Butacas</dt><dd>Panda + Chinita</dd>
         </dl>
       </div>
-      <div class="stub">
-        <b>10</b>
-        <small>octubre</small>
-      </div>
+      <div class="stub"><b>10</b><small>octubre</small></div>
     </div>
-    <p class="scare">Primera cita, primer susto 🎬 · Sustos compartidos: <b>1</b></p>
   </section>
 
   <section class="reveal">
-    <p class="eyebrow">Y volvimos</p>
-    <h2>Nuestra segunda salida</h2>
-    <div class="ticket">
-      <div class="main">
-        <p class="label">Entrada · Sala de cine</p>
-        <h3>La caída de la ballena</h3>
-        <dl>
-          <dt>Dónde</dt><dd>Cine de Temperley</dd>
-          <dt>Cuándo</dt><dd>Sáb 17/10/2026</dd>
-          <dt>Función</dt><dd>19:30</dd>
-          <dt>Butacas</dt><dd>Panda + Chinita</dd>
-        </dl>
+    <p class="eyebrow">Butacas para dos 🍿</p>
+    <h2>Al cine</h2>
+    <div class="slider">
+    <button class="arrow prev" type="button" aria-label="Anterior">‹</button>
+    <div class="carousel" id="salidas">
+      <div class="ticket">
+        <div class="main">
+          <p class="label">Entrada · Sala de cine</p>
+          <h3>La caída de la ballena</h3>
+          <dl>
+            <dt>Dónde</dt><dd>Coto Temperley</dd>
+            <dt>Cuándo</dt><dd>Sáb 17/10/2026</dd>
+            <dt>Función</dt><dd>19:30</dd>
+          </dl>
+        </div>
+        <div class="stub"><b>17</b><small>octubre</small></div>
       </div>
-      <div class="stub">
-        <b>17</b>
-        <small>octubre</small>
+      <div class="ticket">
+        <div class="main">
+          <p class="label">Entrada · Sala de cine</p>
+          <h3>Rocky I</h3>
+          <dl>
+            <dt>Dónde</dt><dd>Coto Temperley</dd>
+            <dt>Cuándo</dt><dd>Mié 18/11/2026</dd>
+            <dt>Función</dt><dd>20:00</dd>
+          </dl>
+        </div>
+        <div class="stub"><b>18</b><small>noviembre</small></div>
+      </div>
+      <div class="ticket">
+        <div class="main">
+          <p class="label">Entrada · Sala de cine</p>
+          <h3>Los juegos del hambre: Amanecer en la cosecha</h3>
+          <dl>
+            <dt>Dónde</dt><dd>Coto Temperley</dd>
+            <dt>Cuándo</dt><dd>Lun 23/11/2026</dd>
+            <dt>Función</dt><dd>19:30</dd>
+          </dl>
+        </div>
+        <div class="stub"><b>23</b><small>noviembre</small></div>
       </div>
     </div>
-    <p class="scare">Ganadora indiscutida: la mejor de las 2 🏆 · Salidas al cine: <b>2</b></p>
+    <button class="arrow next" type="button" aria-label="Siguiente">›</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <section class="reveal">
+    <p class="eyebrow">De la mejor a la peor</p>
+    <h2>Ranking de pelis</h2>
+    <div class="card ranking">
+      <div class="legend"><span>🍏 Chinita</span><span>🍊 Panda</span></div>
+      <ol id="ranking"></ol>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <p class="eyebrow">Fuera del cine</p>
+    <h2>Nuestras salidas</h2>
+    <div class="outings">
+      <div class="card outing">
+        <div class="emoji">🎳</div>
+        <h3>Bowling</h3>
+        <p class="when">Sáb 31/10 · 22:00</p>
+        <p class="win">Ganó Panda 🍊</p>
+      </div>
+      <div class="card outing">
+        <div class="emoji">🎱</div>
+        <h3>Pool</h3>
+        <p class="when">Vie 13/11 · 20:30</p>
+        <p class="win chinita">Ganó Chinita 🍏</p>
+      </div>
+    </div>
   </section>
 
   <section class="reveal">
@@ -364,7 +483,8 @@
   </section>
 
   <section class="reveal">
-    <div class="card game" id="game-b">
+    <div class="card">
+    <div class="game" id="game-b">
       <p class="eyebrow">Pregunta importante</p>
       <p class="q">¿Sos la chinita de este panda?</p>
       <div class="arena">
@@ -374,10 +494,8 @@
       <p class="taunt"></p>
       <p class="answer">Oficialmente registrado.<br>Ya no hay vuelta atrás 🐼</p>
     </div>
-  </section>
 
-  <section class="reveal">
-    <div class="card game" id="game-a">
+    <div class="game next" id="game-a" hidden>
       <p class="eyebrow">Una más</p>
       <p class="q">¿Seguimos sumando segundos a este contador?</p>
       <div class="arena">
@@ -386,6 +504,7 @@
       </div>
       <p class="taunt"></p>
       <p class="answer">Sabía.<br>Nos vemos a los 3 meses… y a los 6 🖤</p>
+    </div>
     </div>
   </section>
 </main>
@@ -511,8 +630,53 @@
     yes.addEventListener("click", () => {
       game.classList.add("won");
       confetti();
+      const next = game.nextElementSibling;
+      if (next && next.classList.contains("game")) setTimeout(() => { next.hidden = false; }, 1200);
     });
   });
+
+  // Carrusel: puntitos que siguen al ticket visible
+  const car = document.getElementById("salidas");
+  const dots = document.getElementById("dots");
+  const tickets = [...car.children];
+  dots.innerHTML = tickets.map(() => "<i></i>").join("");
+  const step = () => tickets[0].offsetWidth + 12;
+  const current = () => Math.min(tickets.length - 1, Math.round(car.scrollLeft / step()));
+  const goTo = i => car.scrollTo({ left: Math.max(0, Math.min(tickets.length - 1, i)) * step(), behavior: "smooth" });
+  const prev = document.querySelector(".arrow.prev");
+  const next = document.querySelector(".arrow.next");
+  function syncDots() {
+    const i = current();
+    [...dots.children].forEach((d, k) => d.classList.toggle("on", k === i));
+    prev.disabled = car.scrollLeft < 4;
+    next.disabled = car.scrollLeft > car.scrollWidth - car.clientWidth - 4;
+  }
+  prev.addEventListener("click", () => goTo(current() - 1));
+  next.addEventListener("click", () => goTo(current() + 1));
+  [...dots.children].forEach((d, k) => d.addEventListener("click", () => goTo(k)));
+  car.addEventListener("scroll", syncDots, { passive: true });
+  addEventListener("resize", syncDots);
+  syncDots();
+
+  // Ranking de pelis (escala 1 a 5): 🍏 Chinita, 🍊 Panda
+  const MOVIES = [
+    { t: "Rocky I", ella: 5, yo: 5 },
+    { t: "La caída de la ballena", ella: 5, yo: 4 },
+    { t: "Los juegos del hambre: Amanecer en la cosecha", ella: 4, yo: -1 },
+    { t: "La madre siniestra", ella: 1, yo: 1 },
+  ];
+  const fruits = (f, n) => {
+    const on = Math.max(0, n);
+    return `<span>${f.repeat(on)}</span><span class="off">${f.repeat(5 - on)}</span>` +
+      `<span class="n${n < 1 ? " bad" : ""}">${n}${n < 1 ? " · muy mala" : ""}</span>`;
+  };
+  document.getElementById("ranking").innerHTML = MOVIES
+    .sort((a, b) => (b.ella + b.yo) - (a.ella + a.yo))
+    .map((m, i) => `<li><span class="pos">${i + 1}</span><div>` +
+      `<p class="title">${m.t}</p>` +
+      `<div class="row">${fruits("🍏", m.ella)}</div>` +
+      `<div class="row">${fruits("🍊", m.yo)}</div></div></li>`)
+    .join("");
 
   // Papelitos celestes y blancos
   const canvas = document.getElementById("confetti");
@@ -540,6 +704,16 @@
         life: 0,
       });
     }
+    for (let i = 0; i < 18; i++) {
+      pieces.push({
+        x: innerWidth / 2 + (Math.random() - .5) * 80,
+        y: innerHeight * .55,
+        vx: (Math.random() - .5) * 12,
+        vy: -Math.random() * 15 - 6,
+        r: Math.random() * Math.PI, vr: (Math.random() - .5) * .2,
+        e: i % 2 ? "🍊" : "🍏", life: 0,
+      });
+    }
     if (!raf) raf = requestAnimationFrame(draw);
   }
 
@@ -551,6 +725,7 @@
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.r);
+      if (p.e) { ctx.font = "22px serif"; ctx.textAlign = "center"; ctx.fillText(p.e, 0, 8); ctx.restore(); continue; }
       ctx.fillStyle = p.c;
       if (p.c === "#000000") { ctx.strokeStyle = "#6cb4ee"; ctx.lineWidth = 1; ctx.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h); }
       ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
