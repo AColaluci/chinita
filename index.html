@@ -162,6 +162,17 @@
   }
   .dots i.on { width: 20px; background: var(--celeste); }
 
+  /* Cocina de chinita */
+  .carousel .plato { flex: 0 0 88%; scroll-snap-align: start; }
+  .plato { padding: 10px 10px 14px; border-color: rgba(155, 214, 90, .35); }
+  .plato img {
+    display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+    border-radius: 12px; margin-bottom: 12px;
+  }
+  .plato .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 0 4px; }
+  .plato h3 { font-family: Fraunces, Georgia, serif; font-size: 1.2rem; line-height: 1.2; }
+  .plato .when { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+
   /* Salidas fuera del cine */
   .outings { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .outing { text-align: center; padding: 20px 12px; }
@@ -172,6 +183,33 @@
   .outing .win.chinita { color: var(--manzana); }
   .outing:first-child { border-color: rgba(255, 154, 60, .45); }
   .outing:last-child { border-color: rgba(155, 214, 90, .45); }
+
+  /* Hitos */
+  .hito { padding: 10px 10px 18px; text-align: center; }
+  .xmas-frame {
+    position: relative; padding: 10px; border-radius: 18px; margin: 14px 4px 18px;
+    background: repeating-linear-gradient(45deg,
+      #c8102e 0 12px, #fff 12px 18px, #1f7a3a 18px 30px, #fff 30px 36px);
+    box-shadow: 0 0 24px rgba(200, 16, 46, .25), 0 0 40px rgba(31, 122, 58, .2);
+  }
+  .xmas-frame img {
+    display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+    border-radius: 10px; border: 3px solid #f2c14e;
+  }
+  .lights {
+    position: absolute; left: 6px; right: 6px; top: -9px;
+    display: flex; justify-content: space-between; pointer-events: none;
+  }
+  .lights i {
+    width: 10px; height: 14px; border-radius: 50% 50% 45% 45%;
+    background: var(--c); box-shadow: 0 0 10px 2px var(--c);
+    animation: twinkle 1.6s ease-in-out infinite; animation-delay: var(--d);
+  }
+  .lights.bottom { top: auto; bottom: -9px; }
+  @keyframes twinkle { 50% { opacity: .35; box-shadow: none; } }
+  @media (prefers-reduced-motion: reduce) { .lights i { animation: none; } }
+  .hito h3 { font-family: Fraunces, Georgia, serif; font-size: 1.35rem; }
+  .hito .when { color: var(--muted); font-size: .85rem; }
 
   /* Ranking */
   .ranking { padding: 18px 16px 8px; }
@@ -418,7 +456,7 @@
     </div>
     <button class="arrow next" type="button" aria-label="Siguiente">›</button>
     </div>
-    <div class="dots" id="dots"></div>
+    <div class="dots"></div>
   </section>
 
   <section class="reveal">
@@ -446,6 +484,56 @@
         <p class="when">Vie 13/11 · 20:30</p>
         <p class="win chinita">Ganó Chinita 🍏</p>
       </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <p class="eyebrow">Lo que me cocinó Flor 👩‍🍳</p>
+    <h2>Cocina de chinita</h2>
+    <div class="slider">
+    <button class="arrow prev" type="button" aria-label="Anterior">‹</button>
+    <div class="carousel">
+      <div class="card plato">
+        <img src="img/comidas/fideos-con-carne.jpg" alt="Fideos con carne" loading="lazy" width="720" height="480">
+        <div class="meta"><h3>Fideos con carne</h3><p class="when">Dom 08/11/2026</p></div>
+      </div>
+      <div class="card plato">
+        <img src="img/comidas/tarta.jpg" alt="Empatarta de atún" loading="lazy" width="720" height="480">
+        <div class="meta"><h3>Empatarta de atún</h3><p class="when">Vie 20/11/2026</p></div>
+      </div>
+      <div class="card plato">
+        <img src="img/comidas/patis.jpg" alt="Patis con huevo y queso" loading="lazy" width="720" height="480">
+        <div class="meta"><h3>Patis con huevo y queso</h3><p class="when">Vie 27/11/2026</p></div>
+      </div>
+      <div class="card plato">
+        <img src="img/comidas/empanadas.jpg" alt="Empanadas" loading="lazy" width="720" height="480">
+        <div class="meta"><h3>Empanadas</h3><p class="when">Sáb 05/12/2026</p></div>
+      </div>
+      <div class="card plato">
+        <img src="img/comidas/fideos.jpg" alt="Fideos" loading="lazy" width="720" height="480">
+        <div class="meta"><h3>Fideos</h3><p class="when">Sáb 12/12/2026</p></div>
+      </div>
+      <div class="card plato">
+        <img src="img/comidas/pollo-con-papas.jpg" alt="Pollo con papas" loading="lazy" width="720" height="480">
+        <div class="meta"><h3>Pollo con papas</h3><p class="when">Sáb 19/12/2026</p></div>
+      </div>
+    </div>
+    <button class="arrow next" type="button" aria-label="Siguiente">›</button>
+    </div>
+    <div class="dots"></div>
+  </section>
+
+  <section class="reveal">
+    <p class="eyebrow">Para no olvidarnos</p>
+    <h2>Hitos</h2>
+    <div class="card hito">
+      <div class="xmas-frame">
+        <div class="lights" aria-hidden="true"><i style="--c:#ff3b3b;--d:0.0s"></i><i style="--c:#ffd23f;--d:0.4s"></i><i style="--c:#3ddc6a;--d:0.8s"></i><i style="--c:#6cb4ee;--d:1.2s"></i><i style="--c:#ff9a3c;--d:0.0s"></i><i style="--c:#ff3b3b;--d:0.4s"></i><i style="--c:#ffd23f;--d:0.8s"></i><i style="--c:#3ddc6a;--d:1.2s"></i><i style="--c:#6cb4ee;--d:0.0s"></i></div>
+        <img src="img/arbolito.jpg" alt="Nuestro arbolito armado, con las manos de los dos" loading="lazy" width="506" height="900">
+        <div class="lights bottom" aria-hidden="true"><i style="--c:#3ddc6a;--d:0.8s"></i><i style="--c:#6cb4ee;--d:1.2s"></i><i style="--c:#ff9a3c;--d:0.0s"></i><i style="--c:#ff3b3b;--d:0.4s"></i><i style="--c:#ffd23f;--d:0.8s"></i><i style="--c:#3ddc6a;--d:1.2s"></i><i style="--c:#6cb4ee;--d:0.0s"></i><i style="--c:#ff9a3c;--d:0.4s"></i><i style="--c:#ff3b3b;--d:0.8s"></i></div>
+      </div>
+      <h3>Armamos el arbolito 🎄</h3>
+      <p class="when">Sáb 19/12/2026</p>
     </div>
   </section>
 
@@ -647,28 +735,30 @@
     });
   });
 
-  // Carrusel: puntitos que siguen al ticket visible
-  const car = document.getElementById("salidas");
-  const dots = document.getElementById("dots");
-  const tickets = [...car.children];
-  dots.innerHTML = tickets.map(() => "<i></i>").join("");
-  const step = () => tickets[0].offsetWidth + 12;
-  const current = () => Math.min(tickets.length - 1, Math.round(car.scrollLeft / step()));
-  const goTo = i => car.scrollTo({ left: Math.max(0, Math.min(tickets.length - 1, i)) * step(), behavior: "smooth" });
-  const prev = document.querySelector(".arrow.prev");
-  const next = document.querySelector(".arrow.next");
-  function syncDots() {
-    const i = current();
-    [...dots.children].forEach((d, k) => d.classList.toggle("on", k === i));
-    prev.disabled = car.scrollLeft < 4;
-    next.disabled = car.scrollLeft > car.scrollWidth - car.clientWidth - 4;
-  }
-  prev.addEventListener("click", () => goTo(current() - 1));
-  next.addEventListener("click", () => goTo(current() + 1));
-  [...dots.children].forEach((d, k) => d.addEventListener("click", () => goTo(k)));
-  car.addEventListener("scroll", syncDots, { passive: true });
-  addEventListener("resize", syncDots);
-  syncDots();
+  // Carruseles: puntitos que siguen a la tarjeta visible
+  document.querySelectorAll(".slider").forEach(slider => {
+    const car = slider.querySelector(".carousel");
+    const dots = slider.nextElementSibling;
+    const items = [...car.children];
+    dots.innerHTML = items.map(() => "<i></i>").join("");
+    const step = () => items[0].offsetWidth + 12;
+    const current = () => Math.min(items.length - 1, Math.round(car.scrollLeft / step()));
+    const goTo = i => car.scrollTo({ left: Math.max(0, Math.min(items.length - 1, i)) * step(), behavior: "smooth" });
+    const prev = slider.querySelector(".arrow.prev");
+    const next = slider.querySelector(".arrow.next");
+    function syncDots() {
+      const i = current();
+      [...dots.children].forEach((d, k) => d.classList.toggle("on", k === i));
+      prev.disabled = car.scrollLeft < 4;
+      next.disabled = car.scrollLeft > car.scrollWidth - car.clientWidth - 4;
+    }
+    prev.addEventListener("click", () => goTo(current() - 1));
+    next.addEventListener("click", () => goTo(current() + 1));
+    [...dots.children].forEach((d, k) => d.addEventListener("click", () => goTo(k)));
+    car.addEventListener("scroll", syncDots, { passive: true });
+    addEventListener("resize", syncDots);
+    syncDots();
+  });
 
   // Ranking de pelis (escala 1 a 5): 🍏 Chinita, 🍊 Panda
   const MOVIES = [
